@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norfolk Summit — Field Strategy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0e1117;
+    --surface: #161b25;
+    --surface2: #1e2535;
+    --border: #2a3349;
+    --text: #dde3f0;
+    --muted: #7a8aaa;
+    --gold: #c9a84c;
+    --gold-dim: #7a6130;
+    --teal: #2ec4b6;
+    --teal-dim: #1a6f69;
+    --coral: #e05a3a;
+    --coral-dim: #7a3020;
+    --blue: #4b9fea;
+    --blue-dim: #254d7a;
+    --green: #5ec26a;
+    --green-dim: #2a5c30;
+    --purple: #9b74e8;
+    --purple-dim: #4a3580;
+    --amber: #f0a030;
+    --amber-dim: #7a5015;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 2rem 1.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2.5rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* INVESTMENT BAR */
+  .investment-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .inv-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+  }
+  .inv-chip span { color: var(--gold); font-weight: 700; }
+
+  /* DAY FLOW GRID */
+  .day-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  .day-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .day-label {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0;
+    border-right: 2px solid var(--border);
+    min-height: 80px;
+  }
+  .day-label.sun { color: var(--teal); border-color: var(--teal-dim); }
+  .day-label.mon { color: var(--amber); border-color: var(--amber-dim); }
+  .day-label.tue { color: var(--blue); border-color: var(--blue-dim); }
+  .day-label.wed { color: var(--coral); border-color: var(--coral-dim); }
+  .day-label.thu { color: var(--purple); border-color: var(--purple-dim); }
+
+  .day-events {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .event-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid;
+    border-radius: 0 4px 4px 0;
+    padding: 0.5rem 0.8rem;
+    cursor: default;
+  }
+  .event-block:hover { background: var(--surface2); }
+
+  .event-block .time {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+  .event-block .title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+  .event-block .note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.2rem;
+  }
+  .event-block .badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.45rem;
+    border-radius: 2px;
+    margin-top: 0.3rem;
+  }
+
+  .priority-1 { border-left-color: var(--coral); }
+  .priority-1 .badge { background: var(--coral-dim); color: var(--coral); }
+  .priority-2 { border-left-color: var(--teal); }
+  .priority-2 .badge { background: var(--teal-dim); color: var(--teal); }
+  .priority-3 { border-left-color: var(--blue); }
+  .priority-3 .badge { background: var(--blue-dim); color: var(--blue); }
+  .priority-staff { border-left-color: var(--gold); }
+  .priority-staff .badge { background: var(--gold-dim); color: var(--gold); }
+  .priority-net { border-left-color: var(--green); }
+  .priority-net .badge { background: var(--green-dim); color: var(--green); }
+
+  /* THREE PATHS */
+  .paths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 700px) { .paths-grid { grid-template-columns: 1fr; } }
+
+  .path-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .path-header {
+    padding: 0.9rem 1rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .path-header .path-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .path-header h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .path-header .path-hook {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.3rem;
+  }
+
+  .path-card .path-body {
+    padding: 0.9rem 1rem;
+  }
+
+  .path-section-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.6rem 0 0.35rem;
+  }
+  .path-section-title:first-child { margin-top: 0; }
+
+  .company-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.83rem;
+    line-height: 1.35;
+  }
+  .company-item::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+  .company-item .co-name { font-weight: 600; }
+  .company-item .co-note { color: var(--muted); }
+
+  .credential-block {
+    background: var(--surface2);
+    border-radius: 4px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+    border-left: 2px solid;
+  }
+
+  /* PATH COLORS */
+  .path-pm .path-num { color: var(--teal); }
+  .path-pm .path-header { border-bottom-color: var(--teal-dim); }
+  .path-pm .company-item::before { color: var(--teal); }
+  .path-pm .credential-block { border-color: var(--teal); }
+
+  .path-ao .path-num { color: var(--coral); }
+  .path-ao .path-header { border-bottom-color: var(--coral-dim); }
+  .path-ao .company-item::before { color: var(--coral); }
+  .path-ao .credential-block { border-color: var(--coral); }
+
+  .path-third .path-num { color: var(--purple); }
+  .path-third .path-header { border-bottom-color: var(--purple-dim); }
+  .path-third .company-item::before { color: var(--purple); }
+  .path-third .credential-block { border-color: var(--purple); }
+
+  /* COMPANY TARGET TABLE */
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-bottom: 1rem;
+  }
+  .company-table th {
+    background: var(--surface2);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .company-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .company-table tr:hover td { background: var(--surface); }
+  .tier-1 { color: var(--coral); font-weight: 700; }
+  .tier-2 { color: var(--amber); font-weight: 600; }
+  .tier-3 { color: var(--blue); }
+  .has-contact { color: var(--green); font-size: 0.75rem; }
+
+  /* CONVERSATION GUIDE */
+  .convo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .convo-card .trigger {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .convo-card .say {
+    font-style: italic;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 2px solid var(--gold);
+    padding-left: 0.75rem;
+    margin: 0.4rem 0;
+  }
+  .convo-card .why {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+  }
+
+  /* FOOTNOTE */
+  .footnote {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    text-align: right;
+  }
+
+  /* FLOW ARROWS between day blocks */
+  .arrow-down {
+    text-align: center;
+    color: var(--border);
+    font-size: 1rem;
+    padding: 0.1rem 0;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>DoN Digital Warfighting Summit — Norfolk Field Strategy</h1>
+<div class="subtitle">May 11–14, 2026 · Hilton Main · Hampton Roads AFCEA · Prepared for Daniel E. Purvis</div>
+
+<div class="investment-bar">
+  <div class="inv-chip">Investment: <span>~$1,000</span></div>
+  <div class="inv-chip">Role: <span>Staff / VIP Runner + Attack the Harbor Enabler</span></div>
+  <div class="inv-chip">Anchor: <span>Intellitechs (conditional letter in hand)</span></div>
+  <div class="inv-chip">Target size: <span>&lt;300 employees</span></div>
+</div>
+
+<!-- ====================== DAY BY DAY SCHEDULE ====================== -->
+<div class="section-label">Day-by-day priority map</div>
+<p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.25rem;">
+  Red = do not miss (your background is native to these sessions) &nbsp;|&nbsp;
+  Teal = strong match &nbsp;|&nbsp; Blue = useful context &nbsp;|&nbsp;
+  Gold = staff duty &nbsp;|&nbsp; Green = networking window
+</p>
+
+<!-- SUNDAY -->
+<div class="day-grid" style="margin-bottom:0.5rem">
+  <div class="day-col">
+    <div class="day-label sun">Sun<br>May 10</div>
+  </div>
+  <div class="day-events">
+    <div class="event-block priority-staff">
+      <div class="time">All day</div>
+      <div class="title">Event setup — arrive as volunteer</div>
+      <div class="note">Talk to every organizer by name before attendees arrive. These relationships will matter all week.</div>
+      <span class="badge">Staff duty</span>
+    </div>
+  </div>
+</div>
+<div class="arrow-down">↓</div>
+
+<!-- MONDAY -->
+<div class="day-grid" style="margin-bottom:0.5rem">
+  <div class="day-col">
+    <div class="day-label mon">Mon<br>May 11</div>
+  </div>
+  <div class="day-events">
+    <div class="event-block priority-staff">
+      <div class="time">1100–1700</div>
+      <div class="title">AFCEA Volunteer / Exhibit Setup Continues</div>
+      <div class="note">You're inside the rope before anyone else. Use this to learn the floor layout and identify target booths.</div>
+      <span class="badge">Staff duty</span>
+    </div>
+    <div class="event-block priority-staff">
+      <div class="time">1300–1600</div>
+      <div class="title">Classified Session — St. Julien's Annex (Off-site)</div>
+      <div class="note">You will not attend this as staff. Note who attends — these are your senior government contacts.</div>
+      <span class="badge">Intel gather</span>
+    </div>
+    <div class="event-block priority-net">
+      <div class="time">1700–1830</div>
+      <div class="title">Welcome Networking Event — sponsored by SSI &amp; Chugach</div>
+      <div class="note">First networking window. SSI and Chugach are both small defense firms. Find their principals. You have a staff badge — you're inside.</div>
+      <span class="badge">Priority network</span>
+    </div>
+  </div>
+</div>
+<div class="arrow-down">↓</div>
+
+<!-- TUESDAY -->
+<div class="day-grid" style="margin-bottom:0.5rem">
+  <div class="day-col">
+    <div class="day-label tue">Tue<br>May 12</div>
+  </div>
+  <div class="day-events">
+    <div class="event-block priority-staff">
+      <div class="time">0900–1500</div>
+      <div class="title">Attack the Harbor — you are EVENT ENABLER</div>
+      <div class="note">You're inside the room running the exercise, not competing. Observe which industry people are present. Cyber ranges, Col. Perkins (USAF Ret.) = contact worth making.</div>
+      <span class="badge">Staff duty</span>
+    </div>
+    <div class="event-block priority-1">
+      <div class="time">0930–1030</div>
+      <div class="title">Fireside Chat: Jennifer Edgin, Asst. DCNO N2/N6</div>
+      <div class="note">Your former customer's customer. This person's staff is your job market. If you can observe even part of this as a runner — do it.</div>
+      <span class="badge">Do not miss</span>
+    </div>
+    <div class="event-block priority-1">
+      <div class="time">1315–1400</div>
+      <div class="title">The CNO's Data-Driven Memos: N2N6 Action Officer (RADM BryerJoyner's Team)</div>
+      <div class="note">You WORKED N2N6. This is your former office presenting on the floor. If an industry rep asks where you have worked, this session is your context.</div>
+      <span class="badge">Do not miss</span>
+    </div>
+    <div class="event-block priority-2">
+      <div class="time">1455–1625</div>
+      <div class="title">Transitioning Military Track: From Service to Industry</div>
+      <div class="note">Attend if not on staff duty. Recruiters and hiring managers attend these specifically to find people like you.</div>
+      <span class="badge">Job search track</span>
+    </div>
+    <div class="event-block priority-net">
+      <div class="time">1620–1730</div>
+      <div class="title">VIP Networking Event — Speakers and Sponsors</div>
+      <div class="note">As a VIP runner, you are inside this event by default. This is your highest-value 70 minutes of the week. Stay until the last person leaves.</div>
+      <span class="badge">Critical window</span>
+    </div>
+    <div class="event-block priority-net">
+      <div class="time">1800–2000</div>
+      <div class="title">Cattle Drive Networking — PBR Cowboy Bar (Epoch Concepts, Dell, ZScaler, Guardian Stratus)</div>
+      <div class="note">Badge required. You have one. Go. Epoch Concepts and Guardian Stratus are small firms with defense focus. Find their BD leads.</div>
+      <span class="badge">Off-site network</span>
+    </div>
+  </div>
+</div>
+<div class="arrow-down">↓</div>
+
+<!-- WEDNESDAY -->
+<div class="day-grid" style="margin-bottom:0.5rem">
+  <div class="day-col">
+    <div class="day-label wed">Wed<br>May 13</div>
+  </div>
+  <div class="day-events">
+    <div class="event-block priority-1">
+      <div class="time">1530–1615</div>
+      <div class="title">Panel: NC3 in the Maritime Domain — CAPT Jim Maher (USFF NC3)</div>
+      <div class="note">NC3 = nuclear command and control. OHIO-class = your most recent employer. You speak this language natively.</div>
+      <span class="badge">Do not miss</span>
+    </div>
+    <div class="event-block priority-1">
+      <div class="time">1620–1700</div>
+      <div class="title">Information Warfare Priorities — Harold Katz, ONI</div>
+      <div class="note">Harold Katz is Senior Naval Intelligence Manager for IW at ONI. You did two ONI tours. If you know this person or know anyone on his team, this is the room to be in.</div>
+      <span class="badge">Do not miss</span>
+    </div>
+    <div class="event-block priority-1">
+      <div class="time">1620–1700</div>
+      <div class="title">SATCOM, HF, LOS &amp; Mesh — CAPT Conner, US Space Force, IC4</div>
+      <div class="note">Overhead systems, SATCOM resilience. Your N2N6 overhead budget work lands directly here. IC4 = Marine Corps C4 — the hybrid DON space relevant to your background.</div>
+      <span class="badge">Do not miss</span>
+    </div>
+    <div class="event-block priority-2">
+      <div class="time">1410–1455</div>
+      <div class="title">IT/OT Intersection Panel — Sentar, Motorola, KBR, DAF CROCS</div>
+      <div class="note">Sentar (Nathan Swab) is a target company. IT/OT cyber is Path 3 territory for you. Your SUBSAFE background + IT/OT = rare combination.</div>
+      <span class="badge">Target company present</span>
+    </div>
+    <div class="event-block priority-2">
+      <div class="time">1315–1415</div>
+      <div class="title">Small Business: How to Be Successful — G2 Ops, Prism Maritime, Chenega, BAFO</div>
+      <div class="note">Kevin Esser (G2 Ops CBO) and Allan Sivils (Prism Maritime VP) are both presenting. Both are target companies. Both are small. Be in that room.</div>
+      <span class="badge">Target companies present</span>
+    </div>
+    <div class="event-block priority-net">
+      <div class="time">1130–1300</div>
+      <div class="title">AFCEA Awards Luncheon</div>
+      <div class="note">As staff you may be inside this. Awards lunches are where the senior government attendees linger. Work the room during setup and cleanup windows.</div>
+      <span class="badge">Staff-accessible</span>
+    </div>
+  </div>
+</div>
+<div class="arrow-down">↓</div>
+
+<!-- THURSDAY -->
+<div class="day-grid" style="margin-bottom:1.5rem">
+  <div class="day-col">
+    <div class="day-label thu">Thu<br>May 14</div>
+  </div>
+  <div class="day-events">
+    <div class="event-block priority-2">
+      <div class="time">1020–1100</div>
+      <div class="title">IW/Digital Workforce Discussion — DON CIO CWO, NAVIFOR N7, COVA CCI</div>
+      <div class="note">Workforce track. These people own the hiring pipeline for IW/digital billets. They are also the customer your next employer will support.</div>
+      <span class="badge">Workforce track</span>
+    </div>
+    <div class="event-block priority-2">
+      <div class="time">0930–1015</div>
+      <div class="title">Special Operations in the Information Fight — NSW TAC COMMS, EODGRU</div>
+      <div class="note">NSW tactical comms = tactical SATCOM + C4ISR edge. Companies supporting this community are hiring cleared talent with your profile.</div>
+      <span class="badge">C4ISR match</span>
+    </div>
+    <div class="event-block priority-2">
+      <div class="time">1020–1100</div>
+      <div class="title">Enabling Accessibility to Commercial Space — DON Space IPT, USSF CSCO</div>
+      <div class="note">Commercial SATCOM acquisition. Your N2N6 overhead budget work is the direct predecessor to this mission. Ask a pointed question from the floor.</div>
+      <span class="badge">N2N6 legacy</span>
+    </div>
+    <div class="event-block priority-3">
+      <div class="time">1105–1150</div>
+      <div class="title">NIWC Atlantic — Rapid Capabilities Cell / Unmanned Naval Innovation Team</div>
+      <div class="note">NIWC Atlantic is a direct hire pathway for cleared senior analysts. Also their industry partners are small companies doing exactly your kind of work.</div>
+      <span class="badge">Hiring pipeline</span>
+    </div>
+    <div class="event-block priority-net">
+      <div class="time">1200–1300</div>
+      <div class="title">Closing Plenary — Edwin Grohe, NIWDC Technical Director</div>
+      <div class="note">NIWDC Technical Director is one of the most senior Navy IW civilians. Be in the room. Be visible at Q&amp;A if you have a good question prepared.</div>
+      <span class="badge">Senior contact</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== THREE PATHS ====================== -->
+<div class="section-label">Three career paths — if I were you</div>
+
+<div class="paths-grid">
+
+  <!-- PATH 1: PM -->
+  <div class="path-card path-pm">
+    <div class="path-header">
+      <div class="path-num">Path 1 · Program Management</div>
+      <h3>Submarine Program Continuity</h3>
+      <div class="path-hook">PMS 396 to the next NAVSEA / NAVIFOR support role</div>
+    </div>
+    <div class="path-body">
+      <div class="path-section-title">Your credential hook</div>
+      <div class="credential-block" style="border-color:var(--teal)">
+        SUBSAFE Functional Auditor + DCMA QAS + PMS 396 LAR/DFS + Ohio-class 396J UK Vanguard backlog → "I cleared 200 items in three days. That's what I do."
+      </div>
+
+      <div class="path-section-title">Target companies at this event</div>
+      <div class="company-item"><span class="co-name">G2 Ops, Inc.</span><span class="co-note"> — Hampton Roads, systems engineering + cyber, maritime focus. Kevin Esser = CBO presenting Wed.</span></div>
+      <div class="company-item"><span class="co-name">Prism Maritime</span><span class="co-note"> — maritime services, VP Allan Sivils presenting Wed SB panel. NAVSEA work.</span></div>
+      <div class="company-item"><span class="co-name">Sentar, Inc.</span><span class="co-note"> — defense cyber + C4ISR programs, Nathan Swab (Sr. Dir. Programs) presenting Wed.</span></div>
+      <div class="company-item"><span class="co-name">Epoch Concepts</span><span class="co-note"> — Cattle Drive sponsor, small defense IT/PM firm. Find their BD lead at PBR bar Tue night.</span></div>
+      <div class="company-item"><span class="co-name">SSI</span><span class="co-note"> — co-sponsors Monday networking event. Small defense contractor. Their principals will be at the reception.</span></div>
+
+      <div class="path-section-title">Sessions to be visible in</div>
+      <div class="company-item"><span class="co-note">NC3 Maritime Domain (Wed 1530) — Ohio-class context</span></div>
+      <div class="company-item"><span class="co-note">Warfare Centers Panel (Tue 1530) — NUWC, NIWC, NSWC COs</span></div>
+      <div class="company-item"><span class="co-note">Racing to 2027 (Wed 1410) — NAVSEA/NAVNETWARCOM customers</span></div>
+
+      <div class="path-section-title">The conversation opener</div>
+      <div class="credential-block" style="border-color:var(--teal);font-style:italic">
+        "I just came off Ohio-class at PMS 396. The program is going through a significant transition — what does your team's NAVSEA support work look like right now?"
+      </div>
+    </div>
+  </div>
+
+  <!-- PATH 2: ACTION OFFICER / C4ISR -->
+  <div class="path-card path-ao">
+    <div class="path-header">
+      <div class="path-num">Path 2 · Action Officer / C4ISR Sponsorship</div>
+      <h3>Return to the IW / Overhead Lane</h3>
+      <div class="path-hook">N2N6 continuation — C4ISR resource sponsorship, overhead systems</div>
+    </div>
+    <div class="path-body">
+      <div class="path-section-title">Your credential hook</div>
+      <div class="credential-block" style="border-color:var(--coral)">
+        Task Order Lead, OPNAV N2N6Q · $752K discrepancy resolved across 6 data calls undetected · Title 10/50 intelligence systems · Overhead budget sponsorship with IC partners → "I ran the N2N6 C4ISR requirements and resource sponsorship function. That is this room's customer."
+      </div>
+
+      <div class="path-section-title">Target companies at this event</div>
+      <div class="company-item"><span class="co-name">Viper Dev</span><span class="co-note"> — Jeff Johnson, President presenting Tue on "AI-Accelerated Digital Engineering for Fleet C5ISR." Small, IW-focused. Talk to Johnson directly.</span></div>
+      <div class="company-item"><span class="co-name">Thorben Consulting</span><span class="co-note"> — Christopher Koomey (COO) presenting on shipboard AI in DDIL. Clearance-driven work, small firm.</span></div>
+      <div class="company-item"><span class="co-name">G2 Ops, Inc.</span><span class="co-note"> — Dr. Corren McCoy presenting Thu on MBSE + Cyber Analytics. C4ISR intersection. Hampton Roads based.</span></div>
+      <div class="company-item"><span class="co-name">Epoch Concepts</span><span class="co-note"> — defense C4ISR focus, small. Cattle Drive Tue night.</span></div>
+      <div class="company-item"><span class="co-name">Intellitechs</span><span class="co-note"> — Virginia Beach, conditional letter in hand. Keep the relationship warm. Find their rep and check in.</span></div>
+
+      <div class="path-section-title">Sessions to be visible in</div>
+      <div class="company-item"><span class="co-note" style="color:var(--coral)">N2N6 Action Officer session (Tue 1315) — your literal former office</span></div>
+      <div class="company-item"><span class="co-note" style="color:var(--coral)">Jennifer Edgin N2/N6 fireside (Tue 0930) — your former customer</span></div>
+      <div class="company-item"><span class="co-note">Harold Katz ONI IW session (Wed 1620) — your former employer</span></div>
+      <div class="company-item"><span class="co-note">SATCOM/HF/Mesh panel (Wed 1620) — overhead systems continuation</span></div>
+      <div class="company-item"><span class="co-note">Commercial Space Access (Thu 1020) — DON Space IPT</span></div>
+
+      <div class="path-section-title">The conversation opener</div>
+      <div class="credential-block" style="border-color:var(--coral);font-style:italic">
+        "I was the Task Order Lead for N2N6's C4ISR resource sponsorship function for five years. I watched the overhead systems budget from the inside. I want to get back into that lane — who in this room should I be talking to?"
+      </div>
+    </div>
+  </div>
+
+  <!-- PATH 3: THE THIRD PATH -->
+  <div class="path-card path-third">
+    <div class="path-header">
+      <div class="path-num">Path 3 · The Path You Haven't Named Yet</div>
+      <h3>Maritime OT Cyber + Requirements Translation</h3>
+      <div class="path-hook">Your SUBSAFE background meets the IT/OT cyber gap — almost nobody else has both</div>
+    </div>
+    <div class="path-body">
+      <div class="path-section-title">Why this path exists</div>
+      <div class="credential-block" style="border-color:var(--purple)">
+        Maritime operational technology (ship systems, industrial controls, submarine hardware) is the Navy's most under-defended cyber surface. Virtually no one defending it started as a sonar tech on a Seawolf. You did. SUBSAFE + DCMA QAS + ONI all-source + clearance = one person in this building.
+      </div>
+
+      <div class="path-section-title">Target companies at this event</div>
+      <div class="company-item"><span class="co-name">Sentar, Inc.</span><span class="co-note"> — IT/OT panel Wed. Defense cyber, small. Nathan Swab is their programs lead and is physically in the room.</span></div>
+      <div class="company-item"><span class="co-name">Wärtsilä</span><span class="co-note"> — Stephen Mills, Global Director Navy Cybersecurity presenting Wed 1540. Wärtsilä makes propulsion and ship systems — they need people who understand the hardware.</span></div>
+      <div class="company-item"><span class="co-name">Blueskytec America</span><span class="co-note"> — Clinton Groves presenting Thu on "Assured Machine Trust." Small, maritime focus.</span></div>
+      <div class="company-item"><span class="co-name">Optii Corporation</span><span class="co-note"> — Dr. Daisy Williams, Founder CEO presenting Tue on photonic RF sensing for maritime. Tiny startup, clearance-adjacent work.</span></div>
+      <div class="company-item"><span class="co-name">Thorben Consulting</span><span class="co-note"> — shipboard AI in DDIL environments. Small, clearance-driven.</span></div>
+
+      <div class="path-section-title">The second angle: requirements translation</div>
+      <div class="company-item"><span class="co-note">Small companies at this event need people who can translate Navy acquisition language into proposals. You've lived on both sides of that fence. That's a BD/capture support role that pays well and is rare.</span></div>
+      <div class="company-item"><span class="co-note">BAFO Services (Hillary Boyce, CEO) is literally a GovCon proposal consultancy. She's moderating multiple panels. She's worth a direct conversation.</span></div>
+
+      <div class="path-section-title">Sessions to be visible in</div>
+      <div class="company-item"><span class="co-note" style="color:var(--purple)">IT/OT Intersection Panel (Wed 1410) — this is the thesis session for Path 3</span></div>
+      <div class="company-item"><span class="co-note">Wärtsilä presentation (Wed 1540) — find Stephen Mills after</span></div>
+      <div class="company-item"><span class="co-note">SBIR/STTR Cooperative Opportunities (Tue 1450) — small company ecosystem</span></div>
+
+      <div class="path-section-title">The conversation opener</div>
+      <div class="credential-block" style="border-color:var(--purple);font-style:italic">
+        "I started as a sonar technician on a Seawolf and ended up doing SUBSAFE audits on Ohio-class. I'm the only person I know who's held both ends of that. What does your team's maritime OT work look like?"
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====================== COMPANY TARGET TABLE ====================== -->
+<div class="section-label">Small company target list (&lt;300 employees)</div>
+
+<table class="company-table">
+  <thead>
+    <tr>
+      <th>Company</th>
+      <th>Contact at Event</th>
+      <th>When / Where</th>
+      <th>Best path fit</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>G2 Ops, Inc.</strong></td>
+      <td>Kevin Esser, CBO<br>Dr. Corren McCoy</td>
+      <td>Wed SB panel 1315<br>Thu Fraim 1100</td>
+      <td><span class="tier-1">PM + AO</span></td>
+      <td>Hampton Roads-based, maritime cyber/systems. Two presenting contacts = two chances.</td>
+    </tr>
+    <tr>
+      <td><strong>Viper Dev</strong></td>
+      <td>Jeff Johnson, President</td>
+      <td>Tue Fraim 1325</td>
+      <td><span class="tier-1">Action Officer</span></td>
+      <td>C5ISR-specific work. Johnson is the decision maker. Find him after the session.</td>
+    </tr>
+    <tr>
+      <td><strong>Sentar, Inc.</strong></td>
+      <td>Nathan Swab, Sr. Dir. Programs</td>
+      <td>Wed Momentum 1410</td>
+      <td><span class="tier-1">PM + OT Cyber</span></td>
+      <td>Defense cyber + C4ISR. Swab owns programs. Tier 1 target across two paths.</td>
+    </tr>
+    <tr>
+      <td><strong>Thorben Consulting</strong></td>
+      <td>Christopher Koomey, COO</td>
+      <td>Tue Fraim 1035</td>
+      <td><span class="tier-1">Action Officer</span></td>
+      <td>Shipboard AI + DDIL. Small, clearance-focused. COO is in the room.</td>
+    </tr>
+    <tr>
+      <td><strong>Prism Maritime</strong></td>
+      <td>Allan Sivils, VP</td>
+      <td>Wed Slover 1315</td>
+      <td><span class="tier-1">PM</span></td>
+      <td>Maritime services. VP presenting at SB panel. Navy shipyard ecosystem.</td>
+    </tr>
+    <tr>
+      <td><strong>Intellitechs</strong></td>
+      <td>TBD — find rep on floor</td>
+      <td>Exhibits Granby Foyer</td>
+      <td><span class="has-contact">✓ Conditional letter</span></td>
+      <td>Virginia Beach. Check in early. Confirm timeline on contract award. Don't over-invest time here if they're not moving.</td>
+    </tr>
+    <tr>
+      <td><strong>Epoch Concepts</strong></td>
+      <td>Unknown — find at Cattle Drive</td>
+      <td>Tue night PBR bar</td>
+      <td><span class="tier-2">PM + AO</span></td>
+      <td>Small defense IT. They're buying the bar — their BD lead will be there.</td>
+    </tr>
+    <tr>
+      <td><strong>Wärtsilä</strong></td>
+      <td>Stephen Mills, Global Dir. Navy Cyber</td>
+      <td>Wed Fraim 1540</td>
+      <td><span class="tier-2">OT Cyber</span></td>
+      <td>Maritime propulsion + cyber. Global firm but Navy cyber division is small team. Mills is accessible after the session.</td>
+    </tr>
+    <tr>
+      <td><strong>Blueskytec America</strong></td>
+      <td>Clinton Groves</td>
+      <td>Thu Fraim 0830</td>
+      <td><span class="tier-2">OT Cyber</span></td>
+      <td>Small, maritime trust/assurance focus. Early morning session — easy to catch.</td>
+    </tr>
+    <tr>
+      <td><strong>SSI</strong></td>
+      <td>Unknown — find Mon networking</td>
+      <td>Mon 1700 Welcome Event</td>
+      <td><span class="tier-2">PM</span></td>
+      <td>Co-sponsors the first networking event. Their principals will be at their own event.</td>
+    </tr>
+    <tr>
+      <td><strong>BAFO Services</strong></td>
+      <td>Hillary Boyce, CEO</td>
+      <td>Tue Slover 1015, Wed Slover 1315</td>
+      <td><span class="tier-3">Requirements Translation</span></td>
+      <td>GovCon proposal consultancy. Boyce is a connector. Even if not a job, she knows who's hiring.</td>
+    </tr>
+    <tr>
+      <td><strong>Olympus</strong></td>
+      <td>Jim Walker, GM Service Delivery</td>
+      <td>Wed Fraim 1100</td>
+      <td><span class="tier-3">PM</span></td>
+      <td>Crypto/comms for maritime. Small. Walker is approachable after presentation.</td>
+    </tr>
+    <tr>
+      <td><strong>Optii Corporation</strong></td>
+      <td>Dr. Daisy Williams, CEO</td>
+      <td>Tue Fraim 1105</td>
+      <td><span class="tier-3">OT Cyber / Path 3</span></td>
+      <td>Startup. Clearance-adjacent, RF sensing. CEO is presenting. Small enough to hire one good person and feel it.</td>
+    </tr>
+    <tr>
+      <td><strong>Guardian Stratus</strong></td>
+      <td>Find at Cattle Drive</td>
+      <td>Tue night PBR bar</td>
+      <td><span class="tier-3">PM</span></td>
+      <td>Small defense firm at Cattle Drive. Not much public intel — find them and ask what they do.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================== CONVERSATION GUIDE ====================== -->
+<div class="section-label">Conversation starters for specific moments</div>
+
+<div class="convo-card">
+  <div class="trigger">When running VIP speakers (as staff runner)</div>
+  <div class="say">"I'm helping with logistics this week but I spent five years supporting N2N6's C4ISR programs at the Pentagon. Your session today is directly in my lane — I'd love to connect if you have two minutes after."</div>
+  <div class="why">You have physical access that other attendees don't. Use it. This is the highest-ROI sentence of the week.</div>
+</div>
+
+<div class="convo-card">
+  <div class="trigger">At the N2N6 Action Officer session (Tue 1315)</div>
+  <div class="say">Ask a specific question from the floor about how N2N6 is handling requirements traceability for C4ISR systems post-ISV 2.0. Then find the speaker afterward: "I worked that desk for five years. The problem hasn't gotten simpler."</div>
+  <div class="why">A pointed, informed question from the floor marks you as someone worth talking to. Do not ask a general question.</div>
+</div>
+
+<div class="convo-card">
+  <div class="trigger">At small company booths in the Passageway to Innovation</div>
+  <div class="say">"What problem are you solving that the Navy hasn't been able to solve internally? What's the acquisition path look like for your capability right now?"</div>
+  <div class="why">These questions signal you understand both the technical and acquisition sides. Small company founders love this question because most attendees don't ask it.</div>
+</div>
+
+<div class="convo-card">
+  <div class="trigger">At the Cattle Drive (PBR bar, Tue night)</div>
+  <div class="say">Find the Epoch Concepts rep. Open with: "You sponsored this event — so you're either growing or hiring, probably both. What does your team support?" Then listen.</div>
+  <div class="why">The Cattle Drive is deliberately off-campus. People are looser. BD reps at company-sponsored events have authority to make introductions and sometimes offers.</div>
+</div>
+
+<div class="convo-card">
+  <div class="trigger">If anyone asks "what are you looking for?"</div>
+  <div class="say">"I'm being deliberate about it. I'm looking at C4ISR and IW support work — ideally at a firm where my clearance and program background are structural to the work, not decorative."</div>
+  <div class="why">"Structural, not decorative" will stick. It signals you know the difference between firms that need cleared talent and firms that use it as a checkbox.</div>
+</div>
+
+<div class="footnote">To good effect, Daniel. — Prepared May 2026</div>
+
+</body>
+</html>
